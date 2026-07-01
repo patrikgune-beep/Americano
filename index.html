@@ -1,0 +1,2325 @@
+<!DOCTYPE html>
+<html lang="sv">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Kioskvältaren · Americano</title>
+<style>
+:root {
+  --navy: #1B2A4A;
+  --navy2: #263d6b;
+  --gold: #C9A84C;
+  --gold2: #e8c86a;
+  --cream: #F5F0E8;
+  --cream2: #ece5d7;
+  --red: #8B2525;
+  --green: #1e6b3a;
+  --white: #ffffff;
+  --gray: #888;
+  --border: #ddd;
+  --shadow: 0 2px 10px rgba(0,0,0,0.12);
+  --serif: 'Playfair Display', Georgia, 'Times New Roman', serif;
+  --sans: 'Segoe UI', system-ui, -apple-system, sans-serif;
+}
+
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+body {
+  font-family: var(--sans);
+  background: var(--cream);
+  background-image:
+    radial-gradient(circle at 12% 8%, rgba(201,168,76,0.05), transparent 40%),
+    radial-gradient(circle at 88% 92%, rgba(27,42,74,0.05), transparent 40%);
+  color: #1a1a2e;
+  min-height: 100vh;
+  font-size: 15px;
+}
+
+/* ===== HEADER ===== */
+header {
+  background: var(--navy);
+  color: var(--cream);
+  padding: 16px 20px 12px;
+  text-align: center;
+  border-top: 4px solid var(--gold);
+  border-bottom: 4px solid var(--gold);
+  box-shadow: inset 0 0 0 1px rgba(201,168,76,0.35);
+  position: sticky;
+  top: 0;
+  z-index: 100;
+}
+.hdr-star {
+  position: absolute;
+  top: 12px;
+  color: var(--red);
+  font-size: 1rem;
+  text-shadow: 0 0 0 #000;
+  filter: drop-shadow(0 0 1px rgba(255,255,255,0.4));
+}
+.hdr-star.left { left: 14px; }
+.hdr-star.right { right: 14px; }
+.hdr-badge {
+  position: absolute;
+  top: 14px;
+  right: 16px;
+  border: 1.5px solid var(--gold);
+  border-radius: 5px;
+  padding: 4px 9px;
+  font-size: 0.6rem;
+  font-weight: 800;
+  letter-spacing: 1px;
+  color: var(--gold);
+  line-height: 1.2;
+  text-align: center;
+  background: rgba(0,0,0,0.15);
+}
+header .eyebrow {
+  font-size: 0.6rem;
+  letter-spacing: 3px;
+  text-transform: uppercase;
+  color: rgba(245,240,232,0.55);
+  margin-bottom: 2px;
+}
+header h1 {
+  font-family: var(--serif);
+  font-size: 1.7rem;
+  font-weight: 800;
+  letter-spacing: 2px;
+  text-transform: uppercase;
+  color: var(--gold);
+  line-height: 1.05;
+  font-style: italic;
+}
+header p {
+  font-size: 0.68rem;
+  letter-spacing: 2px;
+  opacity: 0.7;
+  margin-top: 3px;
+  text-transform: uppercase;
+}
+.hdr-info {
+  margin-top: 7px;
+  font-size: 0.64rem;
+  letter-spacing: 1px;
+  color: var(--gold2);
+  border-top: 1px solid rgba(201,168,76,0.25);
+  padding-top: 6px;
+  display: inline-block;
+}
+.hdr-info:empty { display: none; }
+
+/* ===== NAV ===== */
+nav {
+  background: var(--navy2);
+  display: flex;
+  overflow-x: auto;
+  scrollbar-width: none;
+  border-bottom: 1px solid rgba(255,255,255,0.1);
+}
+nav::-webkit-scrollbar { display: none; }
+nav button {
+  background: none;
+  border: none;
+  color: rgba(255,255,255,0.6);
+  padding: 11px 16px;
+  cursor: pointer;
+  font-size: 0.78rem;
+  letter-spacing: 1px;
+  text-transform: uppercase;
+  font-weight: 700;
+  border-bottom: 3px solid transparent;
+  transition: all 0.2s;
+  white-space: nowrap;
+  flex-shrink: 0;
+}
+nav button:hover { color: white; background: rgba(255,255,255,0.06); }
+nav button.active { color: var(--gold); border-bottom-color: var(--gold); }
+
+/* ===== MAIN ===== */
+main {
+  max-width: 960px;
+  margin: 18px auto;
+  padding: 20px;
+  border: 2px solid var(--navy);
+  box-shadow: inset 0 0 0 4px var(--cream), inset 0 0 0 5px var(--gold);
+  background: transparent;
+}
+
+.hidden { display: none !important; }
+
+/* ===== CARD ===== */
+.card {
+  background: white;
+  border-radius: 8px;
+  box-shadow: var(--shadow);
+  padding: 18px;
+  margin-bottom: 18px;
+  border-top: 3px solid var(--navy);
+}
+.card-title {
+  font-family: var(--serif);
+  font-size: 0.95rem;
+  font-weight: 800;
+  letter-spacing: 2px;
+  text-transform: uppercase;
+  color: var(--navy);
+  margin-bottom: 16px;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  text-align: center;
+  justify-content: center;
+}
+.card-title::before,
+.card-title::after {
+  content: '';
+  height: 2px;
+  background: var(--gold);
+  flex: 1;
+  max-width: 80px;
+}
+.card-title .ct-extra { font-family: var(--sans); flex: 0 0 auto; }
+.step-num {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 22px;
+  height: 22px;
+  border-radius: 50%;
+  background: var(--gold);
+  color: var(--navy);
+  font-size: 0.7rem;
+  font-weight: 800;
+  font-family: var(--sans);
+  flex: 0 0 auto;
+}
+
+/* ===== BUTTONS ===== */
+.btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 9px 18px;
+  border-radius: 6px;
+  border: none;
+  cursor: pointer;
+  font-weight: 700;
+  font-size: 0.85rem;
+  transition: all 0.18s;
+  letter-spacing: 0.5px;
+}
+.btn:disabled { opacity: 0.45; cursor: default; }
+.btn-navy { background: var(--navy); color: white; }
+.btn-navy:hover:not(:disabled) { background: var(--navy2); }
+.btn-gold { background: var(--gold); color: var(--navy); }
+.btn-gold:hover:not(:disabled) { background: var(--gold2); }
+.btn-red { background: var(--red); color: white; }
+.btn-outline { background: white; color: var(--navy); border: 2px solid var(--navy); }
+.btn-outline:hover:not(:disabled) { background: var(--navy); color: white; }
+.btn-sm { padding: 6px 12px; font-size: 0.78rem; }
+
+/* ===== FORM ELEMENTS ===== */
+.field-group { display: flex; flex-direction: column; gap: 4px; margin-bottom: 12px; }
+.field-label {
+  font-size: 0.68rem;
+  font-weight: 700;
+  letter-spacing: 1px;
+  text-transform: uppercase;
+  color: #555;
+}
+input[type="text"], input[type="number"], input[type="time"], select {
+  border: 1.5px solid var(--border);
+  border-radius: 5px;
+  padding: 7px 10px;
+  font-size: 0.9rem;
+  width: 100%;
+  background: white;
+  transition: border-color 0.2s;
+  font-family: inherit;
+}
+input:focus, select:focus {
+  outline: none;
+  border-color: var(--navy);
+  box-shadow: 0 0 0 3px rgba(27,42,74,0.08);
+}
+input:disabled, select:disabled {
+  background: #f5f5f5;
+  color: #999;
+  cursor: not-allowed;
+}
+
+/* ===== SETTINGS GRID ===== */
+.settings-row {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(160px, 1fr));
+  gap: 12px;
+  margin-bottom: 4px;
+}
+
+/* ===== PLAYER GRID ===== */
+.player-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(195px, 1fr));
+  gap: 8px;
+  margin-top: 12px;
+}
+.player-input-wrap {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+.player-badge {
+  width: 26px;
+  height: 26px;
+  background: var(--navy);
+  color: white;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 0.7rem;
+  font-weight: 800;
+  flex-shrink: 0;
+}
+.player-input-wrap input { flex: 1; }
+
+/* ===== ALERT ===== */
+.alert {
+  padding: 10px 14px;
+  border-radius: 6px;
+  font-size: 0.83rem;
+  margin-bottom: 14px;
+  display: flex;
+  align-items: flex-start;
+  gap: 8px;
+}
+.alert-icon { font-size: 1rem; flex-shrink: 0; }
+.alert-info { background: #e8f0fd; border-left: 3px solid #3b82f6; color: #1e3a5f; }
+.alert-success { background: #e8fdf0; border-left: 3px solid #22c55e; color: #1a4a2e; }
+.alert-warning { background: #fdf8e8; border-left: 3px solid var(--gold); color: #4a3a0a; }
+.alert-locked { background: #fde8e8; border-left: 3px solid var(--red); color: #4a1a1a; }
+
+/* ===== SCHEDULE TABLE ===== */
+.sched-table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 0.82rem;
+}
+.sched-table th {
+  background: var(--navy);
+  color: var(--cream);
+  padding: 9px 10px;
+  text-align: left;
+  font-size: 0.68rem;
+  letter-spacing: 1.5px;
+  text-transform: uppercase;
+}
+.sched-table th:first-child { border-radius: 6px 0 0 0; }
+.sched-table th:last-child { border-radius: 0 6px 0 0; }
+.sched-table td {
+  padding: 9px 10px;
+  border-bottom: 1px solid #f0f0f0;
+  vertical-align: middle;
+}
+.sched-table tr:last-child td { border-bottom: none; }
+.sched-table tr:hover td { background: #f9f9f9; }
+.break-row td {
+  background: var(--red) !important;
+  color: var(--cream);
+  font-weight: 800;
+  text-align: center;
+  font-size: 0.75rem;
+  letter-spacing: 2px;
+  text-transform: uppercase;
+  padding: 8px 10px;
+}
+.round-circle {
+  width: 26px;
+  height: 26px;
+  background: var(--navy);
+  color: white;
+  border-radius: 50%;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 0.75rem;
+  font-weight: 800;
+  flex-shrink: 0;
+}
+.time-cell { color: var(--navy2); font-weight: 700; white-space: nowrap; }
+.matchup {
+  font-weight: 600;
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  flex-wrap: wrap;
+  margin-bottom: 3px;
+}
+.matchup:last-child { margin-bottom: 0; }
+.team-tag {
+  background: var(--cream2);
+  border-radius: 3px;
+  padding: 2px 6px;
+  font-size: 0.78rem;
+  font-weight: 700;
+}
+.vs-tag { color: var(--gray); font-size: 0.7rem; }
+.court-label {
+  font-size: 0.64rem;
+  font-weight: 700;
+  letter-spacing: 1px;
+  color: var(--gray);
+  text-transform: uppercase;
+  margin-bottom: 2px;
+}
+.rest-names { font-size: 0.75rem; color: var(--gray); line-height: 1.5; }
+
+/* ===== RESULTS TAB ===== */
+.round-tabs {
+  display: flex;
+  gap: 6px;
+  flex-wrap: wrap;
+  margin-bottom: 16px;
+}
+.rtab {
+  padding: 5px 11px;
+  border-radius: 20px;
+  border: 2px solid var(--border);
+  background: white;
+  cursor: pointer;
+  font-size: 0.75rem;
+  font-weight: 700;
+  transition: all 0.18s;
+  letter-spacing: 0.5px;
+}
+.rtab:hover { border-color: var(--navy2); color: var(--navy); }
+.rtab.active { background: var(--navy); border-color: var(--navy); color: white; }
+.rtab.break-tab { background: var(--red); border-color: var(--red); color: var(--cream); cursor: default; font-size: 0.65rem; letter-spacing: 1px; }
+
+.match-entry-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+  gap: 14px;
+}
+.match-card {
+  border: 1.5px solid var(--border);
+  border-radius: 8px;
+  padding: 14px;
+  background: #fafafa;
+}
+.match-card-header {
+  font-size: 0.65rem;
+  font-weight: 800;
+  letter-spacing: 2px;
+  text-transform: uppercase;
+  color: var(--navy);
+  margin-bottom: 12px;
+}
+.score-row {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin-bottom: 8px;
+}
+.score-row:last-child { margin-bottom: 0; }
+.score-team {
+  flex: 1;
+  font-weight: 600;
+  font-size: 0.85rem;
+  line-height: 1.3;
+}
+.score-team small { font-weight: 400; font-size: 0.72rem; color: var(--gray); display: block; }
+.score-input {
+  width: 56px;
+  text-align: center;
+  border: 2px solid var(--border);
+  border-radius: 5px;
+  padding: 6px 4px;
+  font-size: 1.15rem;
+  font-weight: 800;
+  color: var(--navy);
+  transition: border-color 0.18s;
+  -moz-appearance: textfield;
+}
+.score-input::-webkit-inner-spin-button,
+.score-input::-webkit-outer-spin-button { -webkit-appearance: none; }
+.score-input:focus { outline: none; border-color: var(--navy); }
+.score-input.has-value { border-color: var(--navy); background: #f0f4ff; }
+.vs-divider {
+  text-align: center;
+  font-size: 0.7rem;
+  font-weight: 700;
+  color: var(--gray);
+  margin: 4px 0;
+  letter-spacing: 1px;
+}
+
+/* ===== PLAYER GRID VIEW ===== */
+.pgrid-wrap { overflow-x: auto; -webkit-overflow-scrolling: touch; }
+.pgrid {
+  border-collapse: collapse;
+  font-size: 0.78rem;
+  min-width: 500px;
+}
+.pgrid th {
+  background: var(--navy);
+  color: white;
+  padding: 7px 8px;
+  text-align: center;
+  font-size: 0.65rem;
+  letter-spacing: 1px;
+  white-space: nowrap;
+}
+.pgrid th:first-child { text-align: left; min-width: 130px; border-radius: 6px 0 0 0; }
+.pgrid th:last-child { background: var(--gold); color: var(--navy); border-radius: 0 6px 0 0; }
+.pgrid td {
+  padding: 5px 8px;
+  border: 1px solid #eee;
+  text-align: center;
+  min-width: 38px;
+}
+.pgrid td.player-name-cell {
+  text-align: left;
+  font-weight: 600;
+  white-space: nowrap;
+  border-left: none;
+}
+.pgrid td.rest-cell { background: #e8e8e8; color: #aaa; font-size: 0.7rem; }
+.pgrid td.score-cell { font-weight: 700; color: var(--navy); }
+.pgrid td.total-cell { background: var(--navy); color: white; font-weight: 800; font-size: 0.9rem; }
+.pgrid tr:nth-child(even) td { background-color: #f9f9f9; }
+.pgrid tr:nth-child(even) td.rest-cell { background: #ddd; }
+.pgrid tr:nth-child(even) td.total-cell { background: var(--navy); }
+
+/* ===== LEADERBOARD ===== */
+.lb-list { display: flex; flex-direction: column; gap: 8px; }
+.lb-item {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 12px 16px;
+  background: white;
+  border-radius: 8px;
+  box-shadow: 0 1px 4px rgba(0,0,0,0.08);
+  border-left: 4px solid #eee;
+  transition: box-shadow 0.2s;
+}
+.lb-item:hover { box-shadow: 0 2px 8px rgba(0,0,0,0.14); }
+.lb-item.rank-1 { border-left-color: var(--gold); background: linear-gradient(to right, #fffcef, white); }
+.lb-item.rank-2 { border-left-color: #bbb; }
+.lb-item.rank-3 { border-left-color: #cd7f32; }
+.rank-badge {
+  width: 34px;
+  height: 34px;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-weight: 800;
+  font-size: 0.9rem;
+  flex-shrink: 0;
+}
+.rank-1 .rank-badge { background: var(--gold); color: var(--navy); }
+.rank-2 .rank-badge { background: #bbb; color: white; }
+.rank-3 .rank-badge { background: #cd7f32; color: white; }
+.rank-other .rank-badge { background: #eee; color: #666; font-size: 0.8rem; }
+.lb-info { flex: 1; min-width: 0; }
+.lb-name { font-weight: 700; font-size: 1rem; }
+.lb-sub { font-size: 0.72rem; color: var(--gray); margin-top: 1px; }
+.lb-score { font-size: 1.6rem; font-weight: 800; color: var(--navy); flex-shrink: 0; }
+.lb-score.lead { color: var(--gold); }
+.no-scores { text-align: center; padding: 30px; color: var(--gray); font-size: 0.9rem; }
+
+/* ===== VIEW TOGGLE ===== */
+.view-toggle {
+  display: flex;
+  border: 2px solid var(--border);
+  border-radius: 6px;
+  overflow: hidden;
+  margin-bottom: 16px;
+  width: fit-content;
+}
+.view-toggle button {
+  padding: 7px 14px;
+  border: none;
+  background: white;
+  cursor: pointer;
+  font-size: 0.78rem;
+  font-weight: 700;
+  color: var(--gray);
+  transition: all 0.18s;
+  letter-spacing: 0.5px;
+}
+.view-toggle button.active { background: var(--navy); color: white; }
+
+/* ===== BANNER ===== */
+.winner-banner {
+  background: linear-gradient(135deg, var(--navy) 0%, var(--navy2) 100%);
+  color: white;
+  border-radius: 10px;
+  padding: 20px;
+  text-align: center;
+  margin-bottom: 18px;
+  border: 2px solid var(--gold);
+}
+.winner-banner .trophy { font-size: 2.5rem; margin-bottom: 6px; }
+.winner-banner h2 { font-size: 1.3rem; color: var(--gold); letter-spacing: 2px; text-transform: uppercase; }
+.winner-banner p { font-size: 0.85rem; opacity: 0.8; margin-top: 4px; }
+
+/* ===== UTILITIES ===== */
+.flex { display: flex; }
+.gap-2 { gap: 8px; }
+.gap-3 { gap: 12px; }
+.mt-2 { margin-top: 8px; }
+.mt-3 { margin-top: 12px; }
+.mb-3 { margin-bottom: 12px; }
+.text-center { text-align: center; }
+.text-right { text-align: right; }
+.text-sm { font-size: 0.83rem; }
+.text-xs { font-size: 0.72rem; color: var(--gray); }
+.font-bold { font-weight: 700; }
+.wrap { flex-wrap: wrap; }
+.align-center { align-items: center; }
+.justify-between { justify-content: space-between; }
+
+/* ===== RULES BOX ===== */
+.rules-box {
+  background: var(--cream);
+  border: 1px solid var(--cream2);
+  border-radius: 6px;
+  padding: 14px;
+  font-size: 0.82rem;
+  line-height: 1.7;
+}
+.rules-box h4 {
+  font-size: 0.7rem;
+  letter-spacing: 1.5px;
+  text-transform: uppercase;
+  color: var(--navy);
+  margin-bottom: 8px;
+  font-weight: 800;
+}
+.rules-box ul { padding-left: 16px; }
+.rules-box li { margin-bottom: 4px; }
+.rules-box strong { color: var(--navy); }
+
+/* ===== SUGGESTION / PLAN ===== */
+.suggest-bar {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  background: var(--cream);
+  border: 1px dashed var(--gold);
+  border-radius: 6px;
+  padding: 10px 14px;
+  margin-bottom: 14px;
+  flex-wrap: wrap;
+}
+.suggest-bar .text-xs { flex: 1; min-width: 160px; }
+.plan-readout {
+  margin-top: 12px;
+  border-radius: 6px;
+  padding: 12px 14px;
+  font-size: 0.85rem;
+  line-height: 1.6;
+  border-left: 4px solid var(--navy);
+  background: #f6f8fc;
+}
+.plan-readout.fit-ok { border-left-color: var(--green); background: #f0faf3; }
+.plan-readout.fit-over { border-left-color: var(--red); background: #fdf3f3; }
+.plan-readout .pr-headline { font-weight: 800; font-size: 0.95rem; margin-bottom: 4px; }
+.plan-readout .pr-line { color: #444; }
+.plan-readout b { color: var(--navy); }
+.plan-stat {
+  display: inline-block;
+  background: white;
+  border: 1px solid var(--cream2);
+  border-radius: 4px;
+  padding: 2px 8px;
+  margin: 2px 4px 2px 0;
+  font-size: 0.78rem;
+  font-weight: 700;
+}
+.plan-stat b { color: var(--navy); }
+
+/* ===== MATCH SLIPS ===== */
+.slips-grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 14px;
+}
+.slip {
+  border: 2px dashed var(--navy);
+  border-radius: 8px;
+  padding: 12px 14px 10px;
+  background: white;
+  position: relative;
+  break-inside: avoid;
+  page-break-inside: avoid;
+}
+.slip-scissors {
+  position: absolute;
+  top: -11px;
+  left: 10px;
+  background: white;
+  color: var(--navy);
+  font-size: 0.85rem;
+  padding: 0 4px;
+  line-height: 1;
+}
+.slip-head {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  border-bottom: 2px solid var(--gold);
+  padding-bottom: 6px;
+  margin-bottom: 8px;
+}
+.slip-round {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  font-weight: 800;
+  color: var(--navy);
+  font-size: 0.9rem;
+}
+.slip-round .round-circle { width: 24px; height: 24px; font-size: 0.72rem; }
+.slip-court {
+  font-size: 0.66rem;
+  font-weight: 800;
+  letter-spacing: 1.5px;
+  text-transform: uppercase;
+  color: white;
+  background: var(--navy);
+  border-radius: 4px;
+  padding: 3px 8px;
+}
+.slip-event {
+  font-family: var(--serif);
+  font-style: italic;
+  font-size: 0.72rem;
+  color: var(--gray);
+  text-align: center;
+  margin-bottom: 8px;
+  letter-spacing: 1px;
+  text-transform: uppercase;
+}
+.slip-team {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 7px 0;
+}
+.slip-team-info { flex: 1; min-width: 0; }
+.slip-team-label {
+  font-size: 0.6rem;
+  font-weight: 800;
+  letter-spacing: 1.5px;
+  color: var(--gold);
+  text-transform: uppercase;
+}
+.slip-names { font-weight: 700; font-size: 0.92rem; line-height: 1.25; color: #1a1a2e; }
+.slip-score {
+  width: 52px;
+  height: 44px;
+  border: 2px solid var(--navy);
+  border-radius: 5px;
+  flex-shrink: 0;
+  background: repeating-linear-gradient(transparent, transparent 21px, #eee 21px, #eee 22px);
+}
+.slip-vs {
+  text-align: center;
+  font-size: 0.62rem;
+  font-weight: 800;
+  letter-spacing: 2px;
+  color: var(--gray);
+  border-top: 1px dotted #ccc;
+  border-bottom: 1px dotted #ccc;
+  padding: 2px 0;
+  margin: 2px 0;
+}
+.slip-foot {
+  margin-top: 9px;
+  border-top: 1px solid #eee;
+  padding-top: 6px;
+  font-size: 0.62rem;
+  color: var(--gray);
+  text-align: center;
+  letter-spacing: 0.5px;
+}
+.slip-foot b { color: var(--red); }
+
+@media (max-width: 600px) {
+  main { padding: 12px; }
+  nav button { padding: 10px 11px; font-size: 0.7rem; }
+  header h1 { font-size: 1.15rem; }
+  .settings-row { grid-template-columns: 1fr 1fr; }
+  .lb-score { font-size: 1.3rem; }
+  .match-entry-grid { grid-template-columns: 1fr; }
+}
+
+@media print {
+  * { -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+  nav, .btn, .view-toggle, .round-tabs, .alert { display: none !important; }
+  header { position: static; }
+  main { max-width: 100%; padding: 8px; border: none; box-shadow: none; }
+  .card { box-shadow: none; border: 1px solid #ccc; }
+  .slips-grid { gap: 10px; }
+  .slip { border-color: #1B2A4A; }
+}
+</style>
+</head>
+<body>
+
+<header>
+  <span class="hdr-star left">&#9733;</span>
+  <span class="hdr-star right" style="right:auto;left:34px;">&#9733;</span>
+  <div class="hdr-badge" id="hdr-badge">16<br>SPELARE</div>
+  <div class="eyebrow">Americano</div>
+  <h1 id="hdr-title">Kioskvältaren</h1>
+  <p id="hdr-sub">Tennis · Vin · Pizza</p>
+  <div class="hdr-info" id="hdr-info"></div>
+</header>
+
+<nav id="nav-bar">
+  <button class="active" data-tab="setup" onclick="switchTab('setup')">&#9881; Inställningar</button>
+  <button data-tab="schedule" onclick="switchTab('schedule')">&#9654; Spelschema</button>
+  <button data-tab="results" onclick="switchTab('results')">&#9998; Resultat</button>
+  <button data-tab="leaderboard" onclick="switchTab('leaderboard')">&#9733; Leaderboard</button>
+  <button data-tab="slips" onclick="switchTab('slips')">&#9986; Matchlappar</button>
+</nav>
+
+<main>
+
+<!-- ========== SETUP TAB ========== -->
+<div id="tab-setup" class="tab-content">
+
+  <div class="card">
+    <div class="card-title"><span class="step-num">1</span> Tider &amp; Spelare</div>
+    <div class="settings-row">
+      <div class="field-group">
+        <label class="field-label">Evenemangsnamn</label>
+        <input type="text" id="s-title" value="Kioskvältaren" oninput="updateTitle()">
+      </div>
+      <div class="field-group">
+        <label class="field-label">Undertitel</label>
+        <input type="text" id="s-subtitle" value="Tennis · Vin · Pizza" oninput="updateSubtitle()">
+      </div>
+    </div>
+    <div class="settings-row">
+      <div class="field-group">
+        <label class="field-label">Starttid</label>
+        <input type="time" id="s-start" value="20:00">
+      </div>
+      <div class="field-group">
+        <label class="field-label">Sluttid</label>
+        <input type="time" id="s-end" value="22:00">
+      </div>
+      <div class="field-group">
+        <label class="field-label">Antal spelare</label>
+        <select id="s-nplayers" onchange="onPlayerCountChange()">
+          <option value="4">4 spelare</option>
+          <option value="6">6 spelare</option>
+          <option value="8">8 spelare</option>
+          <option value="10">10 spelare</option>
+          <option value="12">12 spelare</option>
+          <option value="14">14 spelare</option>
+          <option value="16" selected>16 spelare</option>
+          <option value="18">18 spelare</option>
+          <option value="20">20 spelare</option>
+        </select>
+      </div>
+      <div class="field-group">
+        <label class="field-label">Antal banor</label>
+        <select id="s-ncourts">
+          <option value="1">1 bana</option>
+          <option value="2" selected>2 banor</option>
+          <option value="3">3 banor</option>
+          <option value="4">4 banor</option>
+        </select>
+      </div>
+    </div>
+    <div class="text-xs">Ange tidsfönster, antal spelare och banor. Appen föreslår sedan upplägg i steg 3.</div>
+  </div>
+
+  <div class="card">
+    <div class="card-title"><span class="step-num">2</span> Spelare <span class="ct-extra" id="player-count-label" style="font-weight:400;color:var(--gray);font-size:0.85em">(16 st)</span></div>
+    <div id="locked-alert" class="alert alert-locked hidden">
+      <span class="alert-icon">&#128274;</span>
+      <div>Turneringen är låst. Namn kan inte längre ändras. <button class="btn btn-sm btn-outline" onclick="unlockTournament()" style="margin-left:8px;">Lås upp</button></div>
+    </div>
+
+    <div id="import-section" style="margin-bottom:14px;">
+      <details>
+        <summary style="cursor:pointer;font-size:0.78rem;font-weight:700;letter-spacing:0.5px;color:var(--navy);">
+          &#128203; Klistra in deltagarlista
+        </summary>
+        <div style="margin-top:10px;">
+          <div class="field-group">
+            <label class="field-label">En deltagare per rad (eller separerade med komma / semikolon)</label>
+            <textarea id="import-textarea" rows="6"
+              placeholder="Per B&#10;Anna B&#10;Patrik G&#10;..."
+              style="width:100%;border:1.5px solid var(--border);border-radius:5px;padding:8px 10px;font-size:0.9rem;font-family:inherit;resize:vertical;"></textarea>
+          </div>
+          <div class="flex gap-2 wrap align-center">
+            <button class="btn btn-navy btn-sm" onclick="importPlayers()">&#10003; Importera namn</button>
+            <button class="btn btn-outline btn-sm" onclick="fillImportFromCurrent()">Hämta nuvarande lista</button>
+            <span id="import-feedback" class="text-xs"></span>
+          </div>
+          <div class="text-xs" style="margin-top:6px;">
+            Antal spelare anpassas automatiskt efter listan (4–20). Numrering följer ordningen i listan.
+          </div>
+        </div>
+      </details>
+    </div>
+
+    <div id="player-grid" class="player-grid"></div>
+  </div>
+
+  <div class="card">
+    <div class="card-title"><span class="step-num">3</span> Pauser</div>
+    <div class="flex justify-between align-center" style="margin-bottom:10px;">
+      <span class="text-xs">Pauserna räknas bort från speltiden och påverkar förslaget i steg 4.</span>
+      <button class="btn btn-outline btn-sm" onclick="addBreak()">+ Lägg till paus</button>
+    </div>
+    <div id="breaks-list"></div>
+    <div class="text-xs" style="margin-top:6px;">
+      Välj efter vilken rond varje paus ska ligga (= antal matcher innan paus) och hur lång den är. Starttiden räknas ut automatiskt.
+    </div>
+  </div>
+
+  <div class="card">
+    <div class="card-title"><span class="step-num">4</span> Upplägg &amp; Förslag</div>
+    <div class="suggest-bar">
+      <span class="text-xs">Få ett förslag på antal ronder, matchtid och övergångstid utifrån tiderna, antal spelare och banor.</span>
+      <button class="btn btn-gold btn-sm" onclick="applySuggestion()">&#10024; Föreslå upplägg</button>
+    </div>
+    <div class="settings-row">
+      <div class="field-group">
+        <label class="field-label">Uppvärmning (min)</label>
+        <input type="number" id="s-warmup" value="5" min="0" max="30">
+      </div>
+      <div class="field-group">
+        <label class="field-label">Antal ronder</label>
+        <input type="number" id="s-nrounds" value="8" min="1" max="30">
+      </div>
+      <div class="field-group">
+        <label class="field-label">Minuter per match</label>
+        <input type="number" id="s-matchmin" value="10" min="3" max="40">
+      </div>
+      <div class="field-group">
+        <label class="field-label">Övergångstid (min)</label>
+        <input type="number" id="s-transmin" value="2" min="0" max="10">
+      </div>
+    </div>
+    <div id="plan-readout" class="plan-readout"></div>
+  </div>
+
+  <div class="flex gap-3 wrap" style="margin-bottom:18px;">
+    <button class="btn btn-navy" onclick="generateAndShow()">&#9654; Generera spelschema</button>
+    <button class="btn btn-gold" id="lock-btn" onclick="lockTournament()">&#128274; Lås &amp; starta turnering</button>
+    <button class="btn btn-outline btn-sm" onclick="resetAll()" style="margin-left:auto;">&#8635; Återställ allt</button>
+  </div>
+
+  <div class="card rules-box">
+    <h4>Regler — Americano (individuell)</h4>
+    <ul>
+      <li><strong>Längd:</strong> <span id="rule-time">10 minuter</span> per match — spela så många poäng ni hinner.</li>
+      <li><strong>Poäng:</strong> Rally scoring — varje boll en poäng, oavsett servare. Oavgjort är ok.</li>
+      <li><strong>Serve:</strong> 2 servar per spelare, sedan byter serven till andra laget. Rotera laget runt.</li>
+      <li><strong>Partner:</strong> Du byter partner varje rond — par spelar aldrig ihop två gånger i rad.</li>
+      <li><strong>Resultat:</strong> Varje spelare noterar de poäng den egna sidan vann.</li>
+      <li><strong>Vinnare:</strong> Spelaren med <strong>flest poäng totalt</strong> = kvällens Kioskvältare. Vid lika: flest vunna matcher.</li>
+    </ul>
+  </div>
+
+</div>
+
+<!-- ========== SCHEDULE TAB ========== -->
+<div id="tab-schedule" class="tab-content hidden">
+  <div id="schedule-content">
+    <div class="alert alert-info">
+      <span class="alert-icon">&#8505;</span>
+      <div>Gå till <strong>Inställningar</strong> och tryck <strong>Generera spelschema</strong> för att skapa ett schema.</div>
+    </div>
+  </div>
+</div>
+
+<!-- ========== SLIPS TAB ========== -->
+<div id="tab-slips" class="tab-content hidden">
+  <div id="slips-content">
+    <div class="alert alert-info">
+      <span class="alert-icon">&#8505;</span>
+      <div>Generera ett spelschema först — sedan kan du skriva ut matchlappar här.</div>
+    </div>
+  </div>
+</div>
+
+<!-- ========== RESULTS TAB ========== -->
+<div id="tab-results" class="tab-content hidden">
+  <div id="results-content">
+    <div class="alert alert-info">
+      <span class="alert-icon">&#8505;</span>
+      <div>Generera ett spelschema först innan du kan fylla i resultat.</div>
+    </div>
+  </div>
+</div>
+
+<!-- ========== LEADERBOARD TAB ========== -->
+<div id="tab-leaderboard" class="tab-content hidden">
+  <div id="leaderboard-content">
+    <div class="alert alert-info">
+      <span class="alert-icon">&#8505;</span>
+      <div>Inga resultat inlagda ännu. Börja fylla i matcher under <strong>Resultat</strong>.</div>
+    </div>
+  </div>
+</div>
+
+</main>
+
+<script>
+// ============================================================
+// GLOBAL ERROR SURFACING
+// Shows a visible banner if anything throws, so failures are never
+// silent (handy when the console isn't visible, e.g. on a phone).
+// ============================================================
+function showFatal(msg) {
+  try {
+    var bar = document.getElementById('fatal-bar');
+    if (!bar) {
+      bar = document.createElement('div');
+      bar.id = 'fatal-bar';
+      bar.style.cssText = 'position:fixed;top:0;left:0;right:0;z-index:99999;'
+        + 'background:#8B2525;color:#fff;padding:10px 14px;'
+        + 'font:13px/1.45 system-ui,sans-serif;box-shadow:0 2px 8px rgba(0,0,0,.3);';
+      (document.body || document.documentElement).appendChild(bar);
+    }
+    bar.textContent = '⚠️ Ett fel uppstod: ' + msg
+      + ' — prova att öppna filen i Chrome, Safari eller Edge.';
+  } catch (e) {}
+}
+window.addEventListener('error', function (e) {
+  showFatal((e.error && e.error.message) || e.message || 'okänt fel');
+});
+window.addEventListener('unhandledrejection', function (e) {
+  showFatal((e.reason && e.reason.message) || String(e.reason));
+});
+
+// ============================================================
+// STATE
+// ============================================================
+const DEFAULT_16_NAMES = [
+  "Per B","Anna B","Patrik G","Johan Sander",
+  "Louise Sander","Karl T","Christina T","Jonas Sjöberg",
+  "Johan Sahlstrand","Henrik B","Charlotte B","Anders Ö",
+  "Jenny Ö","Stefan L","Hans N","Sista minuten"
+];
+
+// Hardcoded optimal schedule for 16 players from the PDF
+const SCHED16 = [
+  {courts:[{t1:[1,4],t2:[6,10]},{t1:[3,12],t2:[8,9]}],   rest:[2,5,7,11,13,14,15,16]},
+  {courts:[{t1:[13,16],t2:[14,15]},{t1:[2,5],t2:[7,11]}], rest:[1,3,4,6,8,9,10,12]},
+  {courts:[{t1:[1,6],t2:[14,16]},{t1:[4,10],t2:[13,15]}], rest:[2,3,5,7,8,9,11,12]},
+  {courts:[{t1:[5,11],t2:[8,12]},{t1:[2,7],t2:[3,9]}],    rest:[1,4,6,10,13,14,15,16]},
+  {courts:[{t1:[1,10],t2:[2,11]},{t1:[4,6],t2:[5,7]}],    rest:[3,8,9,12,13,14,15,16]},
+  {courts:[{t1:[9,12],t2:[13,14]},{t1:[3,8],t2:[15,16]}], rest:[1,2,4,5,6,7,10,11]},
+  {courts:[{t1:[1,12],t2:[3,4]},{t1:[6,8],t2:[9,10]}],    rest:[2,5,7,11,13,14,15,16]},
+  {courts:[{t1:[7,15],t2:[11,14]},{t1:[2,13],t2:[5,16]}], rest:[1,3,4,6,8,9,10,12]},
+];
+
+let S = {
+  players: DEFAULT_16_NAMES.map((n,i) => ({id:i+1, name:n})),
+  breaks: [{afterRound: 4, minutes: 18}], // [{afterRound, minutes}]
+  settings: {},         // persisted values of the setting inputs
+  schedule: null,       // [{roundNum, courts:[{t1,t2}], rest:[ids]}]
+  results: {},          // key "r{r}_c{c}" => {s1:num, s2:num}
+  locked: false,
+  currentTab: 'setup',
+  resultsView: 'entry', // 'entry' | 'grid'
+  selectedRound: 1,
+};
+
+// Setting inputs persisted to S.settings
+const SETTING_IDS = ['s-title','s-subtitle','s-start','s-end','s-nplayers',
+  's-ncourts','s-warmup','s-nrounds','s-matchmin','s-transmin'];
+
+function val(id) { const e = document.getElementById(id); return e ? e.value : ''; }
+function intVal(id, def) { const v = parseInt(val(id)); return isNaN(v) ? def : v; }
+
+function persistSettings() {
+  S.settings = {};
+  SETTING_IDS.forEach(id => { S.settings[id] = val(id); });
+  saveState();
+}
+
+function restoreSettings() {
+  if (!S.settings) return;
+  SETTING_IDS.forEach(id => {
+    const e = document.getElementById(id);
+    if (e && S.settings[id] !== undefined && S.settings[id] !== '') e.value = S.settings[id];
+  });
+}
+
+// ============================================================
+// PERSISTENCE
+// ============================================================
+function saveState() {
+  try { localStorage.setItem('kv_americano', JSON.stringify(S)); } catch(e) {}
+}
+function loadState() {
+  try {
+    const raw = localStorage.getItem('kv_americano');
+    if (raw) {
+      const saved = JSON.parse(raw);
+      Object.assign(S, saved);
+    }
+  } catch(e) {}
+}
+
+// ============================================================
+// SCHEDULE GENERATION
+// ============================================================
+function gcd(a, b) { return b ? gcd(b, a % b) : a; }
+
+// Active players per round for a given player/court count (multiple of 4).
+function activePerRound(numPlayers, numCourts) {
+  const rawActive = Math.min(numCourts * 4, numPlayers);
+  return Math.max(4, Math.floor(rawActive / 4) * 4);
+}
+
+// Smallest number of rounds after which every player has played an equal
+// number of matches. Any multiple of this block keeps games-per-player equal.
+function equalGamesBlock(numPlayers, numCourts) {
+  const ppr = activePerRound(numPlayers, numCourts);
+  return numPlayers / gcd(numPlayers, ppr);
+}
+
+function generateSchedule(numPlayers, numCourts, numRounds) {
+  const playersPerRound = activePerRound(numPlayers, numCourts);
+  const actualCourts = playersPerRound / 4;
+  const restPerRound = numPlayers - playersPerRound;
+  const block = equalGamesBlock(numPlayers, numCourts);
+
+  // Fall back to a sensible default round count
+  if (!numRounds || numRounds < 1) {
+    numRounds = restPerRound <= 0
+      ? Math.max(block, Math.min(numPlayers - 1, 8))
+      : Math.ceil(4 * numPlayers / playersPerRound);
+  }
+
+  // ALWAYS snap to a multiple of the equal-games block so everyone plays the
+  // same number of matches (req: lika antal matcher).
+  numRounds = Math.max(block, Math.round(numRounds / block) * block);
+
+  // Hardcoded PDF schedule for the canonical 16p / 2 courts / 8 rounds case
+  if (numPlayers === 16 && numCourts === 2 && numRounds === 8) {
+    return SCHED16.map((r, i) => ({ roundNum: i + 1, courts: r.courts, rest: r.rest }));
+  }
+
+  return generateAlgoSchedule(numPlayers, actualCourts, numRounds, playersPerRound, restPerRound);
+}
+
+function generateAlgoSchedule(n, numCourts, numRounds, playersPerRound, restPerRound) {
+  const partnerCount = {};
+  const playCount = new Array(n + 1).fill(0); // 1-indexed
+
+  const pkey = (a, b) => `${Math.min(a,b)}_${Math.max(a,b)}`;
+  const getPC = (a, b) => partnerCount[pkey(a,b)] || 0;
+  const incPC = (a, b) => { const k = pkey(a,b); partnerCount[k] = (partnerCount[k]||0)+1; };
+
+  const schedule = [];
+
+  for (let r = 0; r < numRounds; r++) {
+    let active, rest;
+
+    if (restPerRound <= 0) {
+      active = Array.from({length: n}, (_, i) => i + 1);
+      rest = [];
+    } else {
+      // Circular rest rotation
+      const allP = Array.from({length: n}, (_, i) => i + 1);
+      // Sort by playCount ascending, then by id to break ties
+      allP.sort((a, b) => playCount[a] - playCount[b] || a - b);
+      active = allP.slice(0, playersPerRound);
+      rest = allP.slice(playersPerRound).sort((a,b) => a-b);
+    }
+
+    // Create pairs from active players using greedy matching
+    const pairs = createGreedyPairs([...active], getPC);
+
+    // Update partnership counts
+    for (const [a, b] of pairs) incPC(a, b);
+    for (const p of active) playCount[p]++;
+
+    // Assign pairs to courts (alternate pair assignment for variety)
+    const courts = [];
+    for (let c = 0; c < numCourts; c++) {
+      const i = c * 2;
+      if (i + 1 < pairs.length) {
+        courts.push({ t1: pairs[i], t2: pairs[i + 1] });
+      }
+    }
+
+    schedule.push({ roundNum: r + 1, courts, rest });
+  }
+
+  return schedule;
+}
+
+function createGreedyPairs(players, getPC) {
+  const pairs = [];
+  const rem = [...players];
+
+  while (rem.length >= 2) {
+    const a = rem.shift();
+    let bestIdx = 0;
+    let minCount = Infinity;
+
+    for (let i = 0; i < rem.length; i++) {
+      const c = getPC(a, rem[i]);
+      if (c < minCount || (c === minCount && rem[i] < rem[bestIdx])) {
+        minCount = c;
+        bestIdx = i;
+      }
+    }
+
+    const b = rem.splice(bestIdx, 1)[0];
+    pairs.push([a, b]);
+  }
+
+  return pairs;
+}
+
+// ============================================================
+// TIME CALCULATION
+// ============================================================
+// Returns valid breaks sorted by afterRound, with duplicates on the same
+// round merged (longest wins).
+function getBreaks() {
+  const seen = {};
+  (S.breaks || []).forEach(b => {
+    const after = parseInt(b.afterRound);
+    const mins = parseInt(b.minutes);
+    if (!after || after < 1 || !mins || mins < 1) return;
+    if (!seen[after] || mins > seen[after]) seen[after] = mins;
+  });
+  return Object.keys(seen)
+    .map(k => ({afterRound: parseInt(k), minutes: seen[k]}))
+    .sort((a, b) => a.afterRound - b.afterRound);
+}
+
+// Total break minutes accumulated before a given round starts.
+function breakMinutesBefore(roundNum) {
+  return getBreaks()
+    .filter(b => b.afterRound < roundNum)
+    .reduce((sum, b) => sum + b.minutes, 0);
+}
+
+function getRoundTime(roundNum) {
+  const startMin = parseTimeToMin(val('s-start') || '20:00');
+  const warmup = intVal('s-warmup', 5);
+  const matchMin = intVal('s-matchmin', 10);
+  const transMin = intVal('s-transmin', 2);
+  const roundDur = matchMin + transMin;
+
+  let elapsed = warmup; // warmup before round 1
+  elapsed += (roundNum - 1) * roundDur;
+  elapsed += breakMinutesBefore(roundNum);
+  return formatMin(startMin + elapsed);
+}
+
+// Clock time when the break AFTER the given round begins — i.e. when that
+// round's match finishes (start of the round + match length, transition
+// time is absorbed into the break itself).
+function getBreakStartTime(afterRound) {
+  const matchMin = intVal('s-matchmin', 10);
+  const roundStart = parseTimeToMin(getRoundTime(afterRound));
+  return formatMin(roundStart + matchMin);
+}
+
+function parseTimeToMin(t) {
+  const [h, m] = (t || '0:0').split(':').map(Number);
+  return (h || 0) * 60 + (m || 0);
+}
+
+function formatMin(totalMin) {
+  const h = Math.floor(totalMin / 60) % 24;
+  const m = ((totalMin % 60) + 60) % 60;
+  return `${String(h).padStart(2,'0')}:${String(m).padStart(2,'0')}`;
+}
+
+// ============================================================
+// SUGGESTION ENGINE (rounds / match time / transition)
+// ============================================================
+function playersPerRound() {
+  const players = S.players.length;
+  const courts = intVal('s-ncourts', 2);
+  return Math.max(4, Math.floor(Math.min(courts * 4, players) / 4) * 4);
+}
+
+// Window in minutes between start and end (handles crossing midnight).
+function windowMinutes() {
+  const startMin = parseTimeToMin(val('s-start') || '20:00');
+  let endMin = parseTimeToMin(val('s-end') || '22:00');
+  if (endMin <= startMin) endMin += 1440;
+  return endMin - startMin;
+}
+
+// Suggest rounds / matchMin / transMin from the time window, players, courts.
+// Rounds is always a multiple of the equal-games block, so every player gets
+// the same number of matches. If even one block does not fit the window, the
+// result is marked infeasible with a suggested (later) end time.
+function computeSuggestion() {
+  const players = S.players.length;
+  const courts = intVal('s-ncourts', 2);
+  const block = equalGamesBlock(players, courts);
+  const warmup = intVal('s-warmup', 5);
+  const transMin = intVal('s-transmin', 2) || 2;
+  const breaksTotal = getBreaks().reduce((s, b) => s + b.minutes, 0);
+  const startMin = parseTimeToMin(val('s-start') || '20:00');
+  const available = windowMinutes() - warmup - breaksTotal;
+  const TARGET = 10, MINM = 6, MAXM = 15;
+
+  // Ideal rounds for ~10-min matches, snapped to a multiple of the block.
+  const ideal = available / (TARGET + transMin);
+  let rounds = Math.max(block, Math.round(ideal / block) * block);
+  let matchMin = Math.floor(available / rounds) - transMin;
+
+  // Too-short matches → drop whole blocks (keeps games equal) until they fit.
+  let guard = 0;
+  while (matchMin < MINM && rounds > block && guard++ < 100) {
+    rounds -= block;
+    matchMin = Math.floor(available / rounds) - transMin;
+  }
+
+  if (matchMin < MINM) {
+    // Not even one block fits → need a longer window.
+    const neededTotal = warmup + breaksTotal + block * (MINM + transMin);
+    return {
+      feasible: false, rounds: block, matchMin: MINM, transMin, block,
+      suggestedEnd: formatMin(startMin + neededTotal)
+    };
+  }
+
+  matchMin = Math.min(matchMin, MAXM);
+  return { feasible: true, rounds, matchMin, transMin, block };
+}
+
+// Apply suggestion to the input fields, then refresh.
+function applySuggestion() {
+  const s = computeSuggestion();
+  document.getElementById('s-nrounds').value = s.rounds;
+  document.getElementById('s-matchmin').value = s.matchMin;
+  document.getElementById('s-transmin').value = s.transMin;
+  updateMatchMinRule();
+  persistSettings();
+  updatePlanReadout();
+}
+
+// Games per player for the current round count (range if uneven rest).
+function gamesPerPlayerRange(rounds) {
+  const players = S.players.length;
+  const ppr = playersPerRound();
+  const totalSlots = rounds * ppr;
+  const base = Math.floor(totalSlots / players);
+  const extra = totalSlots % players;
+  if (extra === 0) return `${base}`;
+  return `${base}–${base + 1}`;
+}
+
+// Update the live plan readout + header info line.
+function updatePlanReadout() {
+  const el = document.getElementById('plan-readout');
+  if (!el) return;
+
+  const players = S.players.length;
+  const courts = intVal('s-ncourts', 2);
+  const ppr = playersPerRound();
+  const block = equalGamesBlock(players, courts);
+  const warmup = intVal('s-warmup', 5);
+  const rounds = intVal('s-nrounds', 8);
+  const matchMin = intVal('s-matchmin', 10);
+  const transMin = intVal('s-transmin', 2);
+  const breaksTotal = getBreaks().reduce((s, b) => s + b.minutes, 0);
+  const startMin = parseTimeToMin(val('s-start') || '20:00');
+  const win = windowMinutes();
+
+  const total = warmup + rounds * (matchMin + transMin) + breaksTotal;
+  const computedEnd = formatMin(startMin + total);
+  const equal = rounds % block === 0;
+  const gpp = equal ? String(rounds * ppr / players) : gamesPerPlayerRange(rounds) + ' (ojämnt)';
+  const roundEl = m => formatMin(startMin + m);
+
+  let cls, status, endBtn = '';
+  if (!equal) {
+    // Round count doesn't give everyone equal matches → suggest nearest block.
+    const sug = Math.max(block, Math.round(rounds / block) * block);
+    const sugEnd = roundEl(warmup + sug * (matchMin + transMin) + breaksTotal);
+    cls = 'fit-over';
+    status = `&#9888;&#65039; Ojämnt — alla spelar inte lika. Välj <b>${sug} ronder</b> (multipel av ${block}) för lika antal matcher; det ger slut ${sugEnd}.`;
+    endBtn = `<button class="btn btn-sm btn-outline" style="margin-top:8px;" onclick="adjustToRounds(${sug})">Justera till ${sug} ronder</button>`;
+  } else if (total > win) {
+    // Equal, but doesn't fit the window → suggest a later end time.
+    cls = 'fit-over';
+    status = `&#9888;&#65039; ${total - win} min för långt för tidsfönstret. Flytta <b>sluttiden till ${computedEnd}</b> för att hinna med alla ${rounds} ronder (alla spelar ${rounds * ppr / players} matcher).`;
+    endBtn = `<button class="btn btn-sm btn-outline" style="margin-top:8px;" onclick="applySuggestedEnd('${computedEnd}')">Flytta sluttid till ${computedEnd}</button>`;
+  } else {
+    cls = 'fit-ok';
+    const slack = win - total;
+    status = `&#9989; Alla spelar <b>${rounds * ppr / players} matcher</b>. Ryms inom tidsfönstret${slack > 0 ? ` (${slack} min marginal)` : ''}.`;
+  }
+
+  el.className = 'plan-readout ' + cls;
+  el.innerHTML = `
+    <div class="pr-headline">Beräknat slut: ${computedEnd}</div>
+    <div>
+      <span class="plan-stat">Uppvärmning <b>${warmup} min</b></span>
+      <span class="plan-stat"><b>${rounds}</b> ronder</span>
+      <span class="plan-stat">Match <b>${matchMin} min</b></span>
+      <span class="plan-stat">Övergång <b>${transMin} min</b></span>
+      <span class="plan-stat">Paus <b>${breaksTotal} min</b></span>
+      <span class="plan-stat">Alla spelar <b>${gpp} ggr</b></span>
+    </div>
+    <div class="pr-line" style="margin-top:6px;">${status}</div>
+    ${endBtn}
+  `;
+
+  updateHeaderInfo(rounds, computedEnd, gpp);
+}
+
+// Apply a suggested end time, then re-fit the plan.
+function applySuggestedEnd(hhmm) {
+  const e = document.getElementById('s-end');
+  if (e) e.value = hhmm;
+  persistSettings();
+  applySuggestion();
+}
+
+// Set the round count to an exact value (keeps match time/window), so the
+// "Justera till X ronder" button does exactly what it says.
+function adjustToRounds(n) {
+  const el = document.getElementById('s-nrounds');
+  if (el) el.value = n;
+  persistSettings();
+  updateMatchMinRule();
+  updatePlanReadout();
+}
+
+function updateHeaderInfo(rounds, computedEnd, gpp) {
+  const info = document.getElementById('hdr-info');
+  if (!info) return;
+  const start = val('s-start') || '20:00';
+  info.textContent = `${start} start · ${rounds} ronder · slut ${computedEnd} · alla spelar ${gpp} ggr`;
+}
+
+function updateBadge() {
+  const b = document.getElementById('hdr-badge');
+  if (b) b.innerHTML = `${S.players.length}<br>SPELARE`;
+}
+
+// ============================================================
+// PLAYER HELPERS
+// ============================================================
+function pname(id) {
+  const p = S.players.find(x => x.id === id);
+  return p ? p.name : `Spelare ${id}`;
+}
+
+function pnames(ids) {
+  return ids.map(id => escHtml(pname(id))).join(' &amp; ');
+}
+
+// ============================================================
+// SCORE HELPERS
+// ============================================================
+function rkey(r, c) { return `r${r}_c${c}`; }
+
+function getMatchResult(roundNum, courtIdx) {
+  return S.results[rkey(roundNum, courtIdx)] || null;
+}
+
+function setMatchResult(roundNum, courtIdx, s1, s2) {
+  S.results[rkey(roundNum, courtIdx)] = { s1: Number(s1), s2: Number(s2) };
+  saveState();
+  refreshLeaderboard();
+  refreshPlayerGrid();
+}
+
+function getPlayerScore(playerId, roundNum) {
+  if (!S.schedule) return null;
+  const round = S.schedule.find(r => r.roundNum === roundNum);
+  if (!round) return null;
+  if (round.rest.includes(playerId)) return null; // resting
+
+  for (let ci = 0; ci < round.courts.length; ci++) {
+    const court = round.courts[ci];
+    const res = getMatchResult(roundNum, ci);
+    if (!res) return undefined; // not entered yet
+
+    if (court.t1.includes(playerId)) return res.s1;
+    if (court.t2.includes(playerId)) return res.s2;
+  }
+  return undefined;
+}
+
+function getPlayerTotal(playerId) {
+  if (!S.schedule) return 0;
+  let tot = 0;
+  for (const r of S.schedule) {
+    const sc = getPlayerScore(playerId, r.roundNum);
+    if (sc !== null && sc !== undefined) tot += sc;
+  }
+  return tot;
+}
+
+function getPlayerWins(playerId) {
+  if (!S.schedule) return 0;
+  let wins = 0;
+  for (const r of S.schedule) {
+    const round = r;
+    for (let ci = 0; ci < round.courts.length; ci++) {
+      const court = round.courts[ci];
+      const res = getMatchResult(r.roundNum, ci);
+      if (!res) continue;
+      if (court.t1.includes(playerId) && res.s1 > res.s2) wins++;
+      if (court.t2.includes(playerId) && res.s2 > res.s1) wins++;
+    }
+  }
+  return wins;
+}
+
+function getPlayerGamesPlayed(playerId) {
+  if (!S.schedule) return 0;
+  let games = 0;
+  for (const r of S.schedule) {
+    if (!r.rest.includes(playerId)) {
+      // Check if result entered for any court this player is in
+      for (let ci = 0; ci < r.courts.length; ci++) {
+        const court = r.courts[ci];
+        if ((court.t1.includes(playerId) || court.t2.includes(playerId)) && getMatchResult(r.roundNum, ci)) {
+          games++;
+        }
+      }
+    }
+  }
+  return games;
+}
+
+function getLeaderboard() {
+  return S.players
+    .map(p => ({
+      id: p.id,
+      name: p.name,
+      total: getPlayerTotal(p.id),
+      wins: getPlayerWins(p.id),
+      games: getPlayerGamesPlayed(p.id)
+    }))
+    .sort((a, b) => b.total - a.total || b.wins - a.wins || a.id - b.id);
+}
+
+// ============================================================
+// UI — PLAYER GRID (setup)
+// ============================================================
+function renderPlayerGrid() {
+  const n = S.players.length;
+  document.getElementById('player-count-label').textContent = `(${n} st)`;
+  const grid = document.getElementById('player-grid');
+  grid.innerHTML = '';
+
+  for (const p of S.players) {
+    const wrap = document.createElement('div');
+    wrap.className = 'player-input-wrap';
+    wrap.innerHTML = `
+      <div class="player-badge">${p.id}</div>
+      <input type="text" value="${escHtml(p.name)}"
+        ${S.locked ? 'disabled' : ''}
+        oninput="updatePlayer(${p.id}, this.value)"
+        placeholder="Spelare ${p.id}">
+    `;
+    grid.appendChild(wrap);
+  }
+}
+
+function updatePlayer(id, name) {
+  const p = S.players.find(x => x.id === id);
+  if (p) { p.name = name; saveState(); }
+}
+
+function updateTitle() {
+  const v = document.getElementById('s-title').value;
+  document.getElementById('hdr-title').textContent = v;
+  saveState();
+}
+function updateSubtitle() {
+  const v = document.getElementById('s-subtitle').value;
+  document.getElementById('hdr-sub').textContent = v;
+  saveState();
+}
+
+// ============================================================
+// PLAYER COUNT CHANGE
+// ============================================================
+function onPlayerCountChange() {
+  const n = parseInt(document.getElementById('s-nplayers').value);
+  const oldPlayers = S.players;
+  const newPlayers = [];
+
+  for (let i = 1; i <= n; i++) {
+    const existing = oldPlayers.find(p => p.id === i);
+    newPlayers.push(existing || { id: i, name: `Spelare ${i}` });
+  }
+
+  // Use default names for 16-player standard setup
+  if (n === 16 && S.players.length !== 16) {
+    for (let i = 0; i < n; i++) {
+      if (!oldPlayers.find(p => p.id === i+1) || oldPlayers.find(p => p.id === i+1)?.name === `Spelare ${i+1}`) {
+        newPlayers[i].name = DEFAULT_16_NAMES[i];
+      }
+    }
+  }
+
+  S.players = newPlayers;
+  S.schedule = null;
+  S.results = {};
+  renderPlayerGrid();
+  updateBadge();
+  updateMatchMinRule();
+  applySuggestion();
+  saveState();
+}
+
+function updateMatchMinRule() {
+  const v = document.getElementById('s-matchmin').value;
+  document.getElementById('rule-time').textContent = `${v} minuter`;
+}
+
+// ============================================================
+// BREAKS MANAGEMENT
+// ============================================================
+function renderBreaks() {
+  const el = document.getElementById('breaks-list');
+  if (!el) return;
+  const breaks = S.breaks || [];
+
+  if (!breaks.length) {
+    el.innerHTML = `<div class="text-xs" style="padding:4px 0;">Inga pauser inlagda. Tryck "+ Lägg till paus".</div>`;
+    return;
+  }
+
+  const maxRound = S.schedule ? Math.max(1, S.schedule.length - 1) : 20;
+  let html = '';
+  breaks.forEach((b, i) => {
+    const after = parseInt(b.afterRound) || '';
+    const mins = parseInt(b.minutes) || '';
+    const valid = after >= 1 && mins >= 1;
+    const timeInfo = (valid && S.schedule) ? `&#128337; börjar ${getBreakStartTime(after)}` : '';
+    html += `
+      <div class="flex gap-2 align-center wrap" style="margin-bottom:8px;background:var(--cream);border-radius:6px;padding:8px 10px;">
+        <span class="text-xs font-bold" style="min-width:16px;">${i + 1}.</span>
+        <label class="text-xs" style="display:flex;align-items:center;gap:4px;">Efter rond
+          <input type="number" min="1" max="${maxRound}" value="${after}" style="width:60px;"
+            onchange="updateBreak(${i},'afterRound',this.value)">
+        </label>
+        <label class="text-xs" style="display:flex;align-items:center;gap:4px;">Längd (min)
+          <input type="number" min="1" max="120" value="${mins}" style="width:60px;"
+            onchange="updateBreak(${i},'minutes',this.value)">
+        </label>
+        <span class="text-xs font-bold" style="color:var(--navy2);">${timeInfo}</span>
+        <button class="btn btn-sm btn-red" style="margin-left:auto;padding:4px 10px;" onclick="removeBreak(${i})" title="Ta bort paus">&times;</button>
+      </div>`;
+  });
+  el.innerHTML = html;
+}
+
+function addBreak() {
+  if (!S.breaks) S.breaks = [];
+  const lastAfter = S.breaks.length
+    ? Math.max(...S.breaks.map(b => parseInt(b.afterRound) || 0))
+    : 0;
+  S.breaks.push({ afterRound: lastAfter + 4, minutes: 10 });
+  saveState();
+  renderBreaks();
+  renderSchedule();
+  renderResults();
+  updatePlanReadout();
+}
+
+function removeBreak(i) {
+  S.breaks.splice(i, 1);
+  saveState();
+  renderBreaks();
+  renderSchedule();
+  renderResults();
+  updatePlanReadout();
+}
+
+function updateBreak(i, field, value) {
+  if (!S.breaks[i]) return;
+  S.breaks[i][field] = parseInt(value) || 0;
+  saveState();
+  renderBreaks();
+  renderSchedule();
+  renderResults();
+  updatePlanReadout();
+}
+
+// ============================================================
+// IMPORT PLAYERS (paste list)
+// ============================================================
+function importPlayers() {
+  const raw = document.getElementById('import-textarea').value || '';
+  const fb = document.getElementById('import-feedback');
+
+  // Split on newlines, commas, semicolons or tabs
+  let names = raw.split(/[\n,;\t]+/).map(s => s.trim()).filter(Boolean);
+  // Strip leading numbering like "1 Per", "1. Per", "1) Per", "1: Per"
+  names = names.map(s => s.replace(/^\s*\d+\s*[.\):\-]?\s+/, '').trim()).filter(Boolean);
+
+  if (names.length < 4) {
+    fb.style.color = 'var(--red)';
+    fb.textContent = `Behöver minst 4 namn (hittade ${names.length}).`;
+    return;
+  }
+
+  let trimmedNote = '';
+  if (names.length > 20) {
+    names = names.slice(0, 20);
+    trimmedNote = ' (kapad till 20)';
+  }
+
+  S.players = names.map((name, i) => ({ id: i + 1, name }));
+  S.schedule = null;
+  S.results = {};
+  syncPlayerCountDropdown(names.length);
+  renderPlayerGrid();
+  updateBadge();
+  renderBreaks();
+  renderSchedule();
+  renderResults();
+  refreshLeaderboard();
+  applySuggestion();
+  saveState();
+
+  const oddNote = (names.length % 2 !== 0)
+    ? ' OBS: udda antal – Americano kräver jämnt antal spelare.'
+    : '';
+  fb.style.color = oddNote ? 'var(--red)' : 'var(--green)';
+  fb.textContent = `${names.length} spelare importerade${trimmedNote}.${oddNote}`;
+}
+
+function fillImportFromCurrent() {
+  document.getElementById('import-textarea').value =
+    S.players.map(p => p.name).join('\n');
+  const fb = document.getElementById('import-feedback');
+  fb.style.color = 'var(--gray)';
+  fb.textContent = 'Nuvarande lista inhämtad.';
+}
+
+function syncPlayerCountDropdown(n) {
+  const sel = document.getElementById('s-nplayers');
+  let opt = [...sel.options].find(o => parseInt(o.value) === n);
+  if (!opt) {
+    opt = document.createElement('option');
+    opt.value = String(n);
+    opt.textContent = `${n} spelare`;
+    // Insert keeping numeric order
+    const after = [...sel.options].find(o => parseInt(o.value) > n);
+    if (after) sel.insertBefore(opt, after);
+    else sel.appendChild(opt);
+  }
+  sel.value = String(n);
+}
+
+// ============================================================
+// GENERATE SCHEDULE
+// ============================================================
+// Random permutation of player ids [1..n] (Fisher–Yates).
+function randomPermutation(n) {
+  const a = Array.from({ length: n }, (_, i) => i + 1);
+  for (let i = n - 1; i > 0; i--) {
+    const j = Math.floor(Math.random() * (i + 1));
+    [a[i], a[j]] = [a[j], a[i]];
+  }
+  return a;
+}
+
+// Relabel every player id in the schedule through perm (perm[id-1] = new id).
+// The base schedule is balanced for the id set, and relabeling is a bijection,
+// so equal games and partnership variety are preserved — only WHICH players
+// appear in each round/court changes (so round 1 isn't always players 1–8).
+function remapSchedule(schedule, perm) {
+  const map = id => perm[id - 1];
+  return schedule.map(r => ({
+    roundNum: r.roundNum,
+    courts: r.courts.map(c => ({ t1: c.t1.map(map), t2: c.t2.map(map) })),
+    rest: r.rest.map(map).sort((a, b) => a - b)
+  }));
+}
+
+function generateAndShow() {
+  const n = S.players.length;
+  const nc = intVal('s-ncourts', 2);
+  const nr = intVal('s-nrounds', 0);
+  const base = generateSchedule(n, nc, nr);
+  // Shuffle which players take each slot (req: slumpa spelordning)
+  S.schedule = remapSchedule(base, randomPermutation(n));
+  // Keep the rounds field in sync with what was actually generated
+  document.getElementById('s-nrounds').value = S.schedule.length;
+  S.results = {};
+  S.selectedRound = 1;
+  S.resultsView = 'entry';
+  persistSettings();
+  saveState();
+  renderBreaks();
+  renderSchedule();
+  renderSlips();
+  renderResults();
+  refreshLeaderboard();
+  updatePlanReadout();
+  switchTab('schedule');
+}
+
+// Re-shuffle the play order without changing settings (req: slumpa om).
+function reshuffleOrder() {
+  if (!S.schedule) { generateAndShow(); return; }
+  if (Object.keys(S.results).length &&
+      !confirm('Detta blandar om spelordningen och rensar inmatade resultat. Fortsätta?')) {
+    return;
+  }
+  generateAndShow();
+}
+
+// ============================================================
+// LOCK / UNLOCK
+// ============================================================
+function lockTournament() {
+  if (!S.schedule) {
+    generateAndShow();
+  }
+  S.locked = true;
+  saveState();
+  document.getElementById('locked-alert').classList.remove('hidden');
+  renderPlayerGrid();
+  renderSchedule();
+}
+
+function unlockTournament() {
+  S.locked = false;
+  saveState();
+  document.getElementById('locked-alert').classList.add('hidden');
+  renderPlayerGrid();
+}
+
+function resetAll() {
+  if (!confirm('Vill du återställa ALLT (schema, resultat och spelarlista)?')) return;
+  S.schedule = null;
+  S.results = {};
+  S.locked = false;
+  S.players = DEFAULT_16_NAMES.map((n,i) => ({id:i+1, name:n}));
+  S.breaks = [{afterRound: 4, minutes: 18}];
+  S.settings = {};
+  document.getElementById('s-nplayers').value = '16';
+  document.getElementById('s-start').value = '20:00';
+  document.getElementById('s-end').value = '22:00';
+  document.getElementById('s-warmup').value = '5';
+  document.getElementById('s-ncourts').value = '2';
+  document.getElementById('locked-alert').classList.add('hidden');
+  renderPlayerGrid();
+  updateBadge();
+  renderBreaks();
+  applySuggestion();
+  renderSchedule();
+  renderResults();
+  refreshLeaderboard();
+  saveState();
+}
+
+// ============================================================
+// RENDER — SCHEDULE TAB
+// ============================================================
+function renderSchedule() {
+  const el = document.getElementById('schedule-content');
+  if (!S.schedule) {
+    el.innerHTML = `<div class="alert alert-info"><span class="alert-icon">&#8505;</span>
+      <div>Gå till <strong>Inställningar</strong> och tryck <strong>Generera spelschema</strong>.</div></div>`;
+    return;
+  }
+
+  const breaks = getBreaks();
+
+  let rows = '';
+  for (const round of S.schedule) {
+    // Break row(s) before this round
+    const brk = breaks.find(b => b.afterRound === round.roundNum - 1);
+    if (brk) {
+      const bt = getBreakStartTime(brk.afterRound);
+      rows += `<tr class="break-row">
+        <td colspan="4">&#127829; PAUS — ${bt} &nbsp;·&nbsp; ${brk.minutes} min &#127815;</td>
+      </tr>`;
+    }
+
+    const time = getRoundTime(round.roundNum);
+    const courtCells = round.courts.map((c, ci) => `
+      <div class="court-label">Bana ${ci + 1}</div>
+      <div class="matchup">
+        <span class="team-tag">${pnames(c.t1)}</span>
+        <span class="vs-tag">vs</span>
+        <span class="team-tag">${pnames(c.t2)}</span>
+      </div>
+    `).join('<div style="margin-top:6px;"></div>');
+
+    const restStr = round.rest.map(id => `<span title="${escHtml(pname(id))}">${id}·${escHtml(pname(id))}</span>`).join(', ');
+
+    rows += `<tr>
+      <td><span class="round-circle">${round.roundNum}</span></td>
+      <td class="time-cell">${time}</td>
+      <td>${courtCells}</td>
+      <td class="rest-names">${restStr || '—'}</td>
+    </tr>`;
+  }
+
+  el.innerHTML = `
+    <div class="flex justify-between align-center mb-3 wrap gap-2">
+      <div>
+        <strong style="font-size:1.1rem;">${S.players.length} spelare &nbsp;·&nbsp; ${S.schedule.length} ronder</strong>
+        <div class="text-xs" style="margin-top:2px;">Alla spelar ${countGamesPerPlayer()} matcher · slumpad spelordning</div>
+      </div>
+      <div class="flex gap-2 wrap">
+        <button class="btn btn-gold btn-sm" onclick="reshuffleOrder()">&#127922; Slumpa om spelordning</button>
+        <button class="btn btn-outline btn-sm" onclick="window.print()">&#128438; Skriv ut</button>
+      </div>
+    </div>
+    <div style="overflow-x:auto;-webkit-overflow-scrolling:touch;">
+    <table class="sched-table">
+      <thead><tr>
+        <th style="width:42px;">#</th>
+        <th style="width:60px;">Tid</th>
+        <th>Matcher</th>
+        <th>Vila</th>
+      </tr></thead>
+      <tbody>${rows}</tbody>
+    </table>
+    </div>
+  `;
+}
+
+function countGamesPerPlayer() {
+  if (!S.schedule) return 0;
+  const counts = {};
+  for (const r of S.schedule) {
+    for (const c of r.courts) {
+      for (const id of [...c.t1, ...c.t2]) counts[id] = (counts[id]||0)+1;
+    }
+  }
+  const vals = Object.values(counts);
+  if (!vals.length) return 0;
+  const min = Math.min(...vals), max = Math.max(...vals);
+  return min === max ? min : `${min}–${max}`;
+}
+
+// ============================================================
+// RENDER — MATCH SLIPS (printable, cut-out)
+// ============================================================
+function slipNames(ids) {
+  return ids.map(id =>
+    `<span style="color:var(--gray);font-weight:800;">#${id}</span> ${escHtml(pname(id))}`
+  ).join('<br>');
+}
+
+function renderSlips() {
+  const el = document.getElementById('slips-content');
+  if (!el) return;
+  if (!S.schedule || !S.schedule.length) {
+    el.innerHTML = `<div class="alert alert-info"><span class="alert-icon">&#8505;</span>
+      <div>Generera ett spelschema först — sedan kan du skriva ut matchlappar här.</div></div>`;
+    return;
+  }
+
+  const eventName = (document.getElementById('s-title')?.value || 'Americano').trim() || 'Americano';
+  let slips = '';
+  let count = 0;
+
+  for (const round of S.schedule) {
+    const time = getRoundTime(round.roundNum);
+    round.courts.forEach((c, ci) => {
+      count++;
+      slips += `
+        <div class="slip">
+          <span class="slip-scissors">&#9986;</span>
+          <div class="slip-head">
+            <span class="slip-round"><span class="round-circle">${round.roundNum}</span> ${time}</span>
+            <span class="slip-court">Bana ${ci + 1}</span>
+          </div>
+          <div class="slip-event">${escHtml(eventName)}</div>
+          <div class="slip-team">
+            <div class="slip-team-info">
+              <div class="slip-team-label">Lag 1</div>
+              <div class="slip-names">${slipNames(c.t1)}</div>
+            </div>
+            <div class="slip-score" title="Poäng Lag 1"></div>
+          </div>
+          <div class="slip-vs">VS</div>
+          <div class="slip-team">
+            <div class="slip-team-info">
+              <div class="slip-team-label">Lag 2</div>
+              <div class="slip-names">${slipNames(c.t2)}</div>
+            </div>
+            <div class="slip-score" title="Poäng Lag 2"></div>
+          </div>
+          <div class="slip-foot">Skriv poängen i rutorna och lämna till <b>sekretariatet</b></div>
+        </div>`;
+    });
+  }
+
+  el.innerHTML = `
+    <div class="flex justify-between align-center mb-3 wrap gap-2">
+      <div>
+        <strong style="font-size:1.1rem;">${count} matchlappar &nbsp;·&nbsp; ${S.schedule.length} ronder</strong>
+        <div class="text-xs" style="margin-top:2px;">Skriv ut, klipp längs de streckade linjerna och dela ut en lapp per match.</div>
+      </div>
+      <button class="btn btn-navy btn-sm" onclick="window.print()">&#128438; Skriv ut matchlappar</button>
+    </div>
+    <div class="slips-grid">${slips}</div>
+  `;
+}
+
+// ============================================================
+// RENDER — RESULTS TAB
+// ============================================================
+function renderResults() {
+  const el = document.getElementById('results-content');
+  if (!S.schedule || !S.schedule.length) {
+    el.innerHTML = `<div class="alert alert-info"><span class="alert-icon">&#8505;</span>
+      <div>Generera ett spelschema först.</div></div>`;
+    return;
+  }
+
+  // Keep the selected round within the current schedule. Without this,
+  // regenerating a shorter schedule leaves selectedRound out of range and
+  // the match entry renders blank.
+  if (!S.schedule.some(r => r.roundNum === S.selectedRound)) {
+    S.selectedRound = S.schedule[0].roundNum;
+  }
+
+  const breaks = getBreaks();
+
+  // Build round tabs
+  let tabsHtml = '';
+  for (const r of S.schedule) {
+    if (breaks.some(b => b.afterRound === r.roundNum - 1)) {
+      tabsHtml += `<div class="rtab break-tab">&#127829; PAUS</div>`;
+    }
+    const isActive = r.roundNum === S.selectedRound;
+    tabsHtml += `<button class="rtab ${isActive ? 'active' : ''}" onclick="selectRound(${r.roundNum})">R${r.roundNum}</button>`;
+  }
+
+  el.innerHTML = `
+    <div class="flex justify-between align-center wrap gap-2" style="margin-bottom:12px;">
+      <div class="view-toggle">
+        <button class="${S.resultsView === 'entry' ? 'active' : ''}" onclick="setResultsView('entry')">Matchinmatning</button>
+        <button class="${S.resultsView === 'grid' ? 'active' : ''}" onclick="setResultsView('grid')">Spelargrid</button>
+      </div>
+    </div>
+    ${S.resultsView === 'entry' ? renderMatchEntry(tabsHtml) : renderPlayerGridView()}
+  `;
+}
+
+function renderMatchEntry(tabsHtml) {
+  let round = S.schedule.find(r => r.roundNum === S.selectedRound);
+  if (!round) {
+    round = S.schedule[0];
+    S.selectedRound = round.roundNum;
+  }
+
+  const time = getRoundTime(round.roundNum);
+  let cardsHtml = '';
+
+  for (let ci = 0; ci < round.courts.length; ci++) {
+    const court = round.courts[ci];
+    const res = getMatchResult(round.roundNum, ci);
+    const s1 = res !== null ? res.s1 : '';
+    const s2 = res !== null ? res.s2 : '';
+    const hasVal = res !== null;
+
+    cardsHtml += `
+      <div class="match-card">
+        <div class="match-card-header">Bana ${ci + 1}</div>
+        <div class="score-row">
+          <div class="score-team">
+            ${pnames(court.t1)}
+            <small>${court.t1.map(id => `#${id}`).join(' &amp; ')}</small>
+          </div>
+          <input type="number" class="score-input ${hasVal?'has-value':''}"
+            min="0" max="99" value="${s1}" placeholder="–"
+            id="si_r${round.roundNum}_c${ci}_t1"
+            onchange="onScoreChange(${round.roundNum},${ci})">
+        </div>
+        <div class="vs-divider">vs</div>
+        <div class="score-row">
+          <div class="score-team">
+            ${pnames(court.t2)}
+            <small>${court.t2.map(id => `#${id}`).join(' &amp; ')}</small>
+          </div>
+          <input type="number" class="score-input ${hasVal?'has-value':''}"
+            min="0" max="99" value="${s2}" placeholder="–"
+            id="si_r${round.roundNum}_c${ci}_t2"
+            onchange="onScoreChange(${round.roundNum},${ci})">
+        </div>
+      </div>
+    `;
+  }
+
+  const restStr = round.rest.length
+    ? round.rest.map(id => `${escHtml(pname(id))} (#${id})`).join(', ')
+    : '—';
+
+  return `
+    <div class="round-tabs">${tabsHtml}</div>
+    <div style="margin-bottom:10px;" class="flex align-center gap-3 wrap">
+      <span class="round-circle">${round.roundNum}</span>
+      <strong>${time}</strong>
+    </div>
+    <div class="match-entry-grid">${cardsHtml}</div>
+    ${round.rest.length ? `<div class="text-xs mt-3"><strong>Vilar:</strong> ${restStr}</div>` : ''}
+  `;
+}
+
+function renderPlayerGridView() {
+  const numRounds = S.schedule.length;
+
+  let headerCols = `<th>#</th><th>Spelare</th>`;
+  for (const r of S.schedule) {
+    headerCols += `<th>R${r.roundNum}</th>`;
+  }
+  headerCols += `<th>TOT</th>`;
+
+  let rows = '';
+  for (const p of S.players) {
+    let cells = `<td>${p.id}</td><td class="player-name-cell">${escHtml(p.name)}</td>`;
+
+    for (const r of S.schedule) {
+      const isResting = r.rest.includes(p.id);
+      if (isResting) {
+        cells += `<td class="rest-cell">·</td>`;
+      } else {
+        const sc = getPlayerScore(p.id, r.roundNum);
+        if (sc === undefined) {
+          cells += `<td class="score-cell" style="color:#ccc;">—</td>`;
+        } else {
+          cells += `<td class="score-cell">${sc}</td>`;
+        }
+      }
+    }
+
+    const tot = getPlayerTotal(p.id);
+    cells += `<td class="total-cell">${tot || 0}</td>`;
+
+    rows += `<tr>${cells}</tr>`;
+  }
+
+  return `
+    <div class="alert alert-info" style="margin-bottom:12px;">
+      <span class="alert-icon">&#8505;</span>
+      <div>Skuggade rutor = vilar den ronden. Skriv in matchresultat via <strong>Matchinmatning</strong>.</div>
+    </div>
+    <div class="pgrid-wrap">
+      <table class="pgrid">
+        <thead><tr>${headerCols}</tr></thead>
+        <tbody id="pgrid-body">${rows}</tbody>
+      </table>
+    </div>
+  `;
+}
+
+function refreshPlayerGrid() {
+  if (S.resultsView !== 'grid') return;
+  renderResults();
+}
+
+// ============================================================
+// RENDER — LEADERBOARD
+// ============================================================
+function refreshLeaderboard() {
+  renderLeaderboard();
+}
+
+function renderLeaderboard() {
+  const el = document.getElementById('leaderboard-content');
+  const lb = getLeaderboard();
+
+  const hasAnyScore = lb.some(x => x.total > 0 || x.games > 0);
+
+  if (!S.schedule) {
+    el.innerHTML = `<div class="alert alert-info"><span class="alert-icon">&#8505;</span>
+      <div>Generera ett spelschema och fyll i resultat.</div></div>`;
+    return;
+  }
+
+  let bannerHtml = '';
+  if (hasAnyScore) {
+    const leader = lb[0];
+    const allDone = S.schedule.every(r =>
+      r.courts.every((_, ci) => getMatchResult(r.roundNum, ci) !== null)
+    );
+    if (allDone) {
+      bannerHtml = `
+        <div class="winner-banner">
+          <div class="trophy">&#127942;</div>
+          <h2>${escHtml(leader.name)}</h2>
+          <p>Kvällens Kioskvältare &nbsp;·&nbsp; ${leader.total} poäng</p>
+        </div>
+      `;
+    }
+  }
+
+  let items = '';
+  const topScore = lb[0]?.total || 0;
+
+  lb.forEach((p, idx) => {
+    const rank = idx + 1;
+    const rankClass = rank <= 3 ? `rank-${rank}` : 'rank-other';
+    const rankLabel = rank === 1 ? '&#127942;' : rank;
+    const isLead = rank === 1 && p.total === topScore && topScore > 0;
+    const gamesInfo = p.games > 0 ? `${p.games} matcher &nbsp;·&nbsp; ${p.wins} vinster` : 'Inga resultat';
+
+    items += `
+      <div class="lb-item ${rankClass}">
+        <div class="rank-badge">${rankLabel}</div>
+        <div class="lb-info">
+          <div class="lb-name">${escHtml(p.name)}</div>
+          <div class="lb-sub">#${p.id} &nbsp;·&nbsp; ${gamesInfo}</div>
+        </div>
+        <div class="lb-score ${isLead ? 'lead' : ''}">${p.total}</div>
+      </div>
+    `;
+  });
+
+  el.innerHTML = `
+    ${bannerHtml}
+    <div class="flex justify-between align-center mb-3 wrap gap-2">
+      <div>
+        <strong>Ställning</strong>
+        <div class="text-xs" style="margin-top:2px;">Uppdateras automatiskt · Vid lika: flest vunna matcher</div>
+      </div>
+      <button class="btn btn-outline btn-sm" onclick="switchTab('results')">&#9998; Fyll i resultat</button>
+    </div>
+    ${hasAnyScore ? `<div class="lb-list">${items}</div>` : `<div class="no-scores">&#9972; Inga poäng inlagda än. Fyll i matchresultat under <strong>Resultat</strong>.</div><div class="lb-list mt-3">${items}</div>`}
+  `;
+}
+
+// ============================================================
+// EVENT HANDLERS
+// ============================================================
+function selectRound(roundNum) {
+  S.selectedRound = roundNum;
+  renderResults();
+}
+
+function setResultsView(view) {
+  S.resultsView = view;
+  renderResults();
+}
+
+function onScoreChange(roundNum, courtIdx) {
+  const v1 = document.getElementById(`si_r${roundNum}_c${courtIdx}_t1`)?.value;
+  const v2 = document.getElementById(`si_r${roundNum}_c${courtIdx}_t2`)?.value;
+
+  if (v1 !== '' && v2 !== '') {
+    setMatchResult(roundNum, courtIdx, v1, v2);
+    // Re-render to update styling
+    renderResults();
+  }
+}
+
+function switchTab(tab) {
+  S.currentTab = tab;
+  document.querySelectorAll('.tab-content').forEach(el => el.classList.add('hidden'));
+  document.getElementById(`tab-${tab}`).classList.remove('hidden');
+  document.querySelectorAll('nav button').forEach(b => {
+    b.classList.toggle('active', b.dataset.tab === tab);
+  });
+
+  if (tab === 'leaderboard') refreshLeaderboard();
+  if (tab === 'results') renderResults();
+  if (tab === 'schedule') renderSchedule();
+  if (tab === 'slips') renderSlips();
+}
+
+// ============================================================
+// UTILS
+// ============================================================
+function escHtml(s) {
+  return String(s)
+    .replace(/&/g,'&amp;')
+    .replace(/</g,'&lt;')
+    .replace(/>/g,'&gt;')
+    .replace(/"/g,'&quot;');
+}
+
+// ============================================================
+// INIT
+// ============================================================
+function init() {
+  loadState();
+
+  // Backward-compat: older saved state may lack newer fields
+  if (!Array.isArray(S.breaks)) S.breaks = [{afterRound: 4, minutes: 18}];
+  if (!S.settings) S.settings = {};
+
+  // Restore persisted setting inputs, then header/title
+  restoreSettings();
+  if (S.players.length) syncPlayerCountDropdown(S.players.length);
+  updateTitle();
+  updateSubtitle();
+  updateBadge();
+
+  // Restore locked state
+  if (S.locked) {
+    document.getElementById('locked-alert').classList.remove('hidden');
+  }
+
+  renderPlayerGrid();
+  renderBreaks();
+  renderSchedule();
+  renderSlips();
+  renderResults();
+  renderLeaderboard();
+  switchTab(S.currentTab || 'setup');
+  updateMatchMinRule();
+
+  // First-time suggestion if no plan was saved yet
+  if (!S.settings['s-nrounds']) applySuggestion();
+  updatePlanReadout();
+
+  // "Driver" inputs → recompute the suggested plan
+  ['s-start','s-end','s-ncourts'].forEach(id => {
+    const e = document.getElementById(id);
+    if (e) e.addEventListener('change', () => { applySuggestion(); renderBreaks(); renderSchedule(); });
+  });
+
+  // "Plan" inputs → only recompute the readout (keep the user's edits)
+  ['s-warmup','s-nrounds','s-matchmin','s-transmin'].forEach(id => {
+    const e = document.getElementById(id);
+    if (e) e.addEventListener('input', () => {
+      persistSettings();
+      updateMatchMinRule();
+      renderBreaks();
+      renderSchedule();
+      updatePlanReadout();
+    });
+  });
+
+  // Persist title/subtitle edits too
+  ['s-title','s-subtitle'].forEach(id => {
+    const e = document.getElementById(id);
+    if (e) e.addEventListener('input', persistSettings);
+  });
+}
+
+document.addEventListener('DOMContentLoaded', function () {
+  try { init(); }
+  catch (e) { showFatal((e && e.message) || 'init misslyckades'); }
+});
+</script>
+</body>
+</html>
